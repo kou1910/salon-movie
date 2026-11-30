@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ショート動画制作｜お店・企業の魅力を縦型動画に</title>
+  <meta name="description" content="新潟を拠点に、お店・サロン・企業のための縦型ショート動画を制作します。">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><span class="brand-en">Short Movie Studio</span><span class="js-name"></span></a>
+    <nav>
+      <a href="#works">Works</a>
+      <a href="#flow">Flow</a>
+      <a href="#faq" class="pc">Q&amp;A</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="kicker reveal">Short Movie for Local Business</p>
+          <h1 class="reveal" style="--d: 1">伝えたいことを<br>数十秒の動画に</h1>
+          <p class="lead reveal" style="--d: 2">お店・サロン・企業のための<br>縦型ショート動画をつくります</p>
+          <div class="rule reveal" style="--d: 3"></div>
+          <p class="area reveal" style="--d: 3"><span class="js-area"></span>を拠点に活動しています</p>
+          <div class="hero-buttons reveal" style="--d: 4">
+            <a class="button primary" href="#contact">無料で試作を相談する</a>
+            <a class="button" href="#works">作品を見る</a>
+          </div>
+        </div>
+        <!-- 見本動画を音なしで順番に流す（スマホの形の枠） -->
+        <div class="phone reveal" style="--d: 2" aria-label="見本動画のプレビュー">
+          <video id="hero-video" muted playsinline autoplay preload="auto"></video>
+          <p class="phone-caption" id="hero-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <p class="kicker reveal">What I Do</p>
+      <h2 class="reveal" style="--d: 1">伝わる順番から<br>考える動画</h2>
+      <div class="points">
+        <article class="reveal" style="--d: 1">
+          <span class="num">01</span>
+          <h3>ひとつずつ企画</h3>
+          <p>ホームページや投稿を読みこみ、そのお店や会社の言葉と雰囲気に合わせて構成を考えます。</p>
+        </article>
+        <article class="reveal" style="--d: 2">
+          <span class="num">02</span>
+          <h3>スマホで見やすく</h3>
+          <p>縦型の画面に合わせて、文字の大きさや表示する時間を、読みやすさを優先して調整します。</p>
+        </article>
+        <article class="reveal" style="--d: 3">
+          <span class="num">03</span>
+          <h3>まず1本見てから</h3>
+          <p>最初の1本は無料で試作します。ご覧いただいてから、続けるかどうかを決めていただけます。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="genre">
+      <p class="kicker reveal">For</p>
+      <h2 class="reveal" style="--d: 1">こんな動画を<br class="sp">つくれます</h2>
+      <p class="note reveal" style="--d: 2">押すと、その業種の見本動画をご覧いただけます</p>
+      <ul class="tags" id="genre-list"></ul>
+    </section>
+
+    <section class="works" id="works">
+      <p class="kicker reveal">Works</p>
+      <h2 class="reveal" style="--d: 1">制作した動画</h2>
+      <p class="note reveal" style="--d: 2">再生ボタンを押すと、音楽つきで再生します</p>
+      <div class="grid" id="work-list"></div>
+    </section>
+
+    <section class="flow" id="flow">
+      <p class="kicker reveal">Flow</p>
+      <h2 class="reveal" style="--d: 1">ご依頼の流れ</h2>
+      <ol>
+        <li class="reveal"><span class="num">01</span><div><h3>無料の試作</h3><p>お店や会社に合わせた動画を1本つくり、ご覧いただきます。</p></div></li>
+        <li class="reveal"><span class="num">02</span><div><h3>ご相談</h3><p>本数や使い方をうかがい、内容と料金をご案内します。</p></div></li>
+        <li class="reveal"><span class="num">03</span><div><h3>素材のご確認</h3><p>使う写真や動画と、その使い方を事前にお知らせし、ご了承をいただいてから使います。</p></div></li>
+        <li class="reveal"><span class="num">04</span><div><h3>制作と納品</h3><p>仕上がりをご確認いただき、修正を反映して納品します。</p></div></li>
+      </ol>
+      <p class="price reveal">料金は、ご希望の内容をうかがったうえでご案内します。</p>
+    </section>
+
+    <section class="profile" id="about">
+      <p class="kicker reveal">About</p>
+      <h2 class="reveal" style="--d: 1">つくる人</h2>
+      <div class="profile-body reveal" style="--d: 2">
+        <p class="profile-name"><span class="js-name"></span></p>
+        <p><span class="js-area"></span>を拠点に、ショート動画を制作しています。動画編集の経験を生かし、企画・文字・音までを一人で担当するので、相談した内容がそのまま形になります。</p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <p class="kicker reveal">Q &amp; A</p>
+      <h2 class="reveal" style="--d: 1">よくあるご質問</h2>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>無料の試作は、本当に費用がかかりませんか？</summary>
+          <p>はい。最初の1本は無料です。ご覧いただいたあと、続けない場合も費用はかかりません。</p>
+        </details>
+        <details class="reveal">
+          <summary>写真や動画の素材がなくても頼めますか？</summary>
+          <p>はい。素材がない場合は、ホームページなどの公開されている情報から企画を考え、絵や文字を使った動画をご提案します。</p>
+        </details>
+        <details class="reveal">
+          <summary>お店の写真や動画は、どのように使われますか？</summary>
+          <p>使う素材と使い方を事前にお知らせし、ご了承をいただいたものだけを使います。人が写っている場合は、ご本人の同意も確認します。</p>
+        </details>
+        <details class="reveal">
+          <summary>修正はできますか？ 納期はどのくらいですか？</summary>
+          <p>修正の回数や納期は、内容と本数をうかがったうえで、制作の前にお伝えします。</p>
+        </details>
+        <details class="reveal">
+          <summary>どんな形で受け取れますか？</summary>
+          <p>スマートフォンでそのまま投稿できる縦型の動画ファイル（MP4）でお渡しします。</p>
+        </details>
+        <details class="reveal">
+          <summary>新潟以外からも依頼できますか？</summary>
+          <p>はい。やり取りはメールで行うため、地域を問わずご相談いただけます。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-intro">
+          <p class="kicker reveal">Let's Create Together</p>
+          <h2 class="reveal" style="--d: 1">伝えたいことを<br>聞かせてください</h2>
+          <p class="reveal" style="--d: 2">無料の試作のご希望、制作のご相談、料金のご質問など。まだ内容がまとまっていなくても、お気軽にどうぞ。</p>
+          <p class="reveal small" style="--d: 3">メールで直接ご連絡いただくこともできます<br><a class="js-mail mail-text" href="#"><span class="js-mail-text"></span></a></p>
+        </div>
+
+        <form class="contact-form reveal" style="--d: 1" id="contact-form" novalidate>
+          <label>
+            <span class="field-name">お名前<em>必須</em></span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>
+            <span class="field-name">メールアドレス<em>必須</em></span>
+            <input type="email" name="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <label>
+            <span class="field-name">お店・会社のお名前<em class="optional">任意</em></span>
+            <input type="text" name="company" autocomplete="organization">
+          </label>
+          <label>
+            <span class="field-name">ご相談の内容<em>必須</em></span>
+            <select name="topic" required>
+              <option value="">選択してください</option>
+              <option>無料の試作を希望</option>
+              <option>動画制作の相談</option>
+              <option>料金について</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label>
+            <span class="field-name">メッセージ<em>必須</em></span>
+            <textarea name="message" rows="5" required placeholder="つくりたい動画、使う場所、ご希望の時期など、わかる範囲でお知らせください"></textarea>
+          </label>
+          <!-- 迷惑メール対策。人には見えない欄で、入力されていたら送らない -->
+          <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="privacy js-privacy"></p>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="submit"><span class="js-submit-label">制作について相談する</span><span aria-hidden="true">→</span></button>
+          <div class="form-done" role="status" hidden>
+            <p class="done-title">送信しました</p>
+            <p>お問い合わせありがとうございます。内容を確認し、<br class="sp">メールでご連絡します。</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 業種ボタンで開く、その業種の見本だけを見る画面 -->
+  <div class="modal" id="genre-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close aria-label="閉じる">×</button>
+      <p class="kicker">Sample</p>
+      <h2 id="modal-title"></h2>
+      <p class="modal-note">架空のお店・会社でつくった見本です</p>
+      <div class="modal-works" id="modal-works"></div>
+      <div class="modal-actions">
+        <a class="button primary" id="modal-ask" href="#contact">この業種の動画を相談する</a>
+        <button class="button" type="button" data-close>ほかの業種を見る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- スマホで、いつでも相談へ進めるボタン（お問い合わせ欄が見えている間は隠す） -->
+  <a class="floating-cta" href="#contact">無料で試作を相談する</a>
+
+  <footer>
+    <p class="brand-en">Short Movie Studio</p>
+    <p>&copy; <span class="js-year"></span> <span class="js-name"></span></p>
+  </footer>
+
+  <script src="works.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
