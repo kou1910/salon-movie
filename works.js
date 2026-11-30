@@ -14,7 +14,9 @@
 // },
 
 const SITE = {
-  name: "本間 広志朗",            // 屋号が決まったら、ここを書き換える
+  brand: "MAAI　間合い",          // 屋号（上部と下部に表示）
+  brandEn: "MAAI",
+  name: "本間 広志朗",            // 「つくる人」に表示する本人の名前
   email: "hksr.creates@gmail.com",
   area: "新潟市",
   // お問い合わせフォームの送信先。Formspree に登録して表示された

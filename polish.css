@@ -168,3 +168,8 @@ nav a.is-current { color: var(--gold); }
   .scroll-cue::after { animation: none; }
   .button, .submit, .tags a, .frame { transition: none; }
 }
+
+/* 屋号 */
+.brand .js-brand { font-size: 1.15rem; letter-spacing: 0.2em; white-space: nowrap; }
+.footer-brand { margin: 6px 0; font-size: 1.15rem; letter-spacing: 0.24em; color: var(--ink); }
+@media (max-width: 760px) { .brand .js-brand { font-size: 1rem; letter-spacing: 0.12em; } }

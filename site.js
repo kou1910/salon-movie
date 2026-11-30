@@ -6,6 +6,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   $$(".js-name").forEach((el) => { el.textContent = SITE.name; });
+  $$(".js-brand").forEach((el) => { el.textContent = SITE.brand || SITE.name; });
+  $$(".js-brand-en").forEach((el) => { el.textContent = SITE.brandEn || SITE.name; });
   $$(".js-area").forEach((el) => { el.textContent = SITE.area; });
   $$(".js-year").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
   $$(".js-mail-text").forEach((el) => { el.textContent = SITE.email; });
