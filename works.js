@@ -20,7 +20,7 @@ const SITE = {
   // お問い合わせフォームの送信先。Formspree に登録して表示された
   // 「https://formspree.io/f/xxxxxxx」の形のURLを、下の "" の中に貼る。
   // 空のままなら、送信ボタンでメールの作成画面が開く（外部サービスは使わない）。
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xeagbzzp",
 };
 
 // 業種ボタン。id はページのURLの末尾（例: …/#salon）にも使われる
