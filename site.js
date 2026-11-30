@@ -40,9 +40,16 @@
     }
     const title = document.createElement("h3");
     title.textContent = work.title;
+    // 「美容室（架空のお店の見本）」と「23秒」を、それぞれ途中で改行しない
     const meta = document.createElement("p");
     meta.className = "meta";
-    meta.textContent = [work.client, work.length].filter(Boolean).join("｜");
+    [work.client, work.length].filter(Boolean).forEach((text, i) => {
+      if (i) meta.append(" ｜ ");
+      const part = document.createElement("span");
+      part.className = "nowrap";
+      part.textContent = text;
+      meta.appendChild(part);
+    });
     card.append(title, meta);
     if (work.note) {
       const note = document.createElement("p");
@@ -136,11 +143,7 @@
     requestAnimationFrame(() => modal.classList.add("is-open"));
     heroVideo.pause();
     $(".modal-close").focus({ preventScroll: true });
-    if (playNow) {
-      // ボタンを押した直後なので、音ありで再生できる
-      const first = $("video", modalWorks);
-      if (first) first.play().catch(() => {});
-    }
+    // 動画は自動で再生しない。見る人が再生ボタンを押したときだけ再生する
     return true;
   }
 

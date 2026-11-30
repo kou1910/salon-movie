@@ -23,7 +23,13 @@ body {
   line-height: 1.95;
   letter-spacing: 0.05em;
   -webkit-font-smoothing: antialiased;
+  /* 日本語を言葉（文節）の区切りで改行する。対応していないブラウザでは通常の改行になる */
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
+/* 見出しや短い文は、行の長さをそろえて途中で1〜2文字だけ残らないようにする */
+h1, h2, h3, .meta, .lead, .note, .modal-note, .faq summary, .field-name { text-wrap: balance; }
+.nowrap { white-space: nowrap; }
 
 a { color: inherit; }
 
@@ -240,7 +246,7 @@ h3 { font-size: 1.3rem; letter-spacing: 0.1em; }
   box-shadow: 0 20px 44px rgba(30, 23, 18, 0.2);
 }
 .frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-.card h3 { margin-top: 20px; font-size: 1.25rem; }
+.card h3 { margin-top: 20px; font-size: 1.25rem; letter-spacing: 0.06em; line-height: 1.6; }
 .meta { margin: 6px 0 0; font-size: 0.95rem; color: var(--gold); }
 .desc { margin: 8px 0 0; font-size: 1.02rem; color: var(--text); }
 
