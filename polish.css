@@ -169,7 +169,12 @@ nav a.is-current { color: var(--gold); }
   .button, .submit, .tags a, .frame { transition: none; }
 }
 
-/* 屋号 */
-.brand .js-brand { font-size: 1.15rem; letter-spacing: 0.2em; white-space: nowrap; }
-.footer-brand { margin: 6px 0; font-size: 1.15rem; letter-spacing: 0.24em; color: var(--ink); }
-@media (max-width: 760px) { .brand .js-brand { font-size: 1rem; letter-spacing: 0.12em; } }
+/* ---- ロゴ（maai：ai を金色の斜体に） ---- */
+.logo { display: inline-flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: var(--ink); line-height: 1; }
+.logo-word { font-family: "Cormorant Garamond", "Garamond", serif; font-weight: 600; font-size: 2.1rem; letter-spacing: 0.04em; }
+.logo-word i { font-weight: 500; color: var(--gold); }
+.logo-sub { margin-top: 5px; font-family: "Zen Kaku Gothic New", "Yu Gothic", sans-serif; font-size: 0.62rem; letter-spacing: 0.32em; color: var(--text); }
+.footer-logo { align-items: center; margin: 14px 0 10px; }
+@media (hover: hover) { a.logo:hover .logo-word i { color: var(--ink); } }
+a.logo .logo-word i { transition: color 0.25s; }
+@media (max-width: 760px) { .logo-word { font-size: 1.75rem; } .logo-sub { font-size: 0.56rem; letter-spacing: 0.24em; } }

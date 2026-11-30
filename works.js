@@ -14,8 +14,8 @@
 // },
 
 const SITE = {
-  brand: "MAAI　間合い",          // 屋号（上部と下部に表示）
-  brandEn: "MAAI",
+  brand: "maai（間合い）",        // 屋号。ロゴの見た目は index.html の logo の部分
+  brandEn: "maai",
   name: "本間 広志朗",            // 「つくる人」に表示する本人の名前
   email: "hksr.creates@gmail.com",
   area: "新潟市",
