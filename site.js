@@ -265,20 +265,18 @@
   window.addEventListener("load", () => { onScroll(); setTimeout(onScroll, 500); });
   onScroll();
 
-  // ---- 「…/#food」のようなURLで開いたとき ----
+  // ---- URLで開いたときは、いつもページの上から見せる ----
+  // 業種のURL（…/#food など）は、ページの上にその業種の画面を開く。
+  // それ以外の「#」付きURL（…/#contact など）は、上から表示して「#」の部分を消す。
   const startId = decodeURIComponent(location.hash.slice(1));
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => { window.scrollTo({ top: 0, behavior: "instant" }); onScroll(); };
   if (genreOf(startId)) {
     history.replaceState({ genre: startId }, "", location.href);
     openGenre(startId, false);
-  } else if (startId && document.getElementById(startId)) {
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const jump = () => {
-      const target = document.getElementById(startId);
-      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - margin, behavior: "instant" });
-      onScroll();
-    };
-    jump();
-    window.addEventListener("load", () => { jump(); setTimeout(jump, 400); });
+  } else if (startId) {
+    history.replaceState(null, "", location.pathname + location.search);
   }
+  toTop();
+  window.addEventListener("load", () => { toTop(); setTimeout(toTop, 300); });
 })();
