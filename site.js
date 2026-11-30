@@ -31,25 +31,28 @@
     frame.className = "frame";
     frame.appendChild(makeVideo(work));
     card.appendChild(frame);
+    // 業種の印と長さを1行に並べる
+    const row = document.createElement("div");
+    row.className = "tag-row";
     const genre = genreOf(work.genre);
     if (genre) {
       const badge = document.createElement("span");
       badge.className = "badge";
       badge.textContent = genre.label.replace(/の紹介$/, "");
-      card.appendChild(badge);
+      row.appendChild(badge);
     }
+    if (work.length) {
+      const length = document.createElement("span");
+      length.className = "length";
+      length.textContent = work.length;
+      row.appendChild(length);
+    }
+    card.appendChild(row);
     const title = document.createElement("h3");
     title.textContent = work.title;
-    // 「美容室（架空のお店の見本）」と「23秒」を、それぞれ途中で改行しない
     const meta = document.createElement("p");
     meta.className = "meta";
-    [work.client, work.length].filter(Boolean).forEach((text, i) => {
-      if (i) meta.append(" ｜ ");
-      const part = document.createElement("span");
-      part.className = "nowrap";
-      part.textContent = text;
-      meta.appendChild(part);
-    });
+    meta.textContent = work.client || "";
     card.append(title, meta);
     if (work.note) {
       const note = document.createElement("p");
@@ -247,10 +250,26 @@
   // ---- スマホ用の固定ボタン：最初の画面とお問い合わせ欄では隠す ----
   const floating = $(".floating-cta");
 
+  // ---- 上部のメニュー：影、読み進めた量、今見ている場所 ----
+  const header = $(".top");
+  const progress = $(".progress");
+  const navLinks = $$("nav a");
+  const spySections = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  function updateHeader() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    const line = window.innerHeight * 0.35;
+    let current = null;
+    spySections.forEach((section) => { if (section.getBoundingClientRect().top <= line) current = section.id; });
+    navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + current));
+  }
+
   // ---- スクロールで、ぼかしから現れる ----
   let pending = false;
   function onScroll() {
     pending = false;
+    updateHeader();
     const bottom = window.innerHeight * 0.92;
     $$(".reveal:not(.is-visible)").forEach((el) => {
       const rect = el.getBoundingClientRect();

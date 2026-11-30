@@ -38,7 +38,7 @@ const WORKS = [
   {
     genre: "salon",
     title: "髪質改善サロンの紹介",
-    client: "美容室（架空のお店の見本）",
+    client: "架空のお店の見本",
     length: "23秒",
     video: "works/sample_nagi.mp4",
     poster: "works/sample_nagi.jpg",
@@ -47,7 +47,7 @@ const WORKS = [
   {
     genre: "studio",
     title: "ピラティススタジオの紹介",
-    client: "ピラティス（架空のお店の見本）",
+    client: "架空のお店の見本",
     length: "19秒",
     video: "works/sample_rin.mp4",
     poster: "works/sample_rin.jpg",
@@ -56,7 +56,7 @@ const WORKS = [
   {
     genre: "studio",
     title: "パーソナルジムの紹介",
-    client: "パーソナルジム（架空のお店の見本）",
+    client: "架空のお店の見本",
     length: "17秒",
     video: "works/sample_forma.mp4",
     poster: "works/sample_forma.jpg",
@@ -65,7 +65,7 @@ const WORKS = [
   {
     genre: "food",
     title: "カフェの紹介",
-    client: "カフェ（架空のお店の見本）",
+    client: "架空のお店の見本",
     length: "17秒",
     video: "works/sample_tsumugi.mp4",
     poster: "works/sample_tsumugi.jpg",
@@ -74,7 +74,7 @@ const WORKS = [
   {
     genre: "product",
     title: "スキンケア商品の紹介",
-    client: "商品（架空の見本）",
+    client: "架空の商品の見本",
     length: "17秒",
     video: "works/sample_shizuku.mp4",
     poster: "works/sample_shizuku.jpg",
@@ -83,7 +83,7 @@ const WORKS = [
   {
     genre: "company",
     title: "建設会社の採用動画",
-    client: "会社・採用（架空の会社の見本）",
+    client: "架空の会社の見本",
     length: "17秒",
     video: "works/sample_sorai.mp4",
     poster: "works/sample_sorai.jpg",
@@ -92,7 +92,7 @@ const WORKS = [
   {
     genre: "event",
     title: "冬のマーケットの告知",
-    client: "イベント（架空の見本）",
+    client: "架空のイベントの見本",
     length: "16秒",
     video: "works/sample_market.mp4",
     poster: "works/sample_market.jpg",

@@ -1,0 +1,170 @@
+/* ボタンの反応と、細部の見やすさの調整。styles.css の後に読み込む */
+
+/* ---- すべてのボタン：乗せる・押す・キーボードで選ぶ ---- */
+.button, .submit, .tags a, .modal-close, .ask, nav a, .floating-cta, .to-top, .scroll-cue {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.button, .submit, .tags a, .floating-cta {
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s ease, box-shadow 0.25s,
+    opacity 0.55s ease-out, filter 0.6s ease-out;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, video:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 押した瞬間は少し沈む（スマホでも分かる） */
+.button:active, .submit:active, .tags a:active, .floating-cta:active, .to-top:active {
+  transform: scale(0.96);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+.modal-close:active { transform: scale(0.9); }
+.ask:active, nav a:active { opacity: 0.6; }
+
+/* マウスを乗せたときだけ浮かせる（スマホで浮いたまま残らないように） */
+@media (hover: hover) {
+  .button:hover, .submit:hover, .tags a:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(30, 23, 18, 0.18); }
+  .button:active, .submit:active, .tags a:active { transform: translateY(0) scale(0.96); box-shadow: none; }
+}
+
+/* 枠だけのボタン（ゴーストボタン）は、乗せると塗りつぶす */
+.modal-actions .button:not(.primary):hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.hero .button:not(.primary):hover { background: rgba(226, 200, 160, 0.16); color: #f8f2e8; }
+
+/* ---- 上部のメニュー ---- */
+nav a { position: relative; }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+nav a:hover::after, nav a.is-current::after { transform: scaleX(1); }
+nav a.is-current { color: var(--gold); }
+.top { transition: box-shadow 0.3s; }
+.top.is-scrolled { box-shadow: 0 8px 24px rgba(30, 23, 18, 0.08); }
+/* 読み進めた量を示す細い線 */
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---- 最初の画面：下へ進める印 ---- */
+.hero { position: relative; }
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #cdbba3;
+  font-family: var(--latin);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--gold-light), transparent);
+  animation: cue 2s ease-in-out infinite;
+}
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---- 作品 ---- */
+.frame { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+@media (hover: hover) {
+  .card:hover .frame { transform: translateY(-6px); box-shadow: 0 28px 54px rgba(30, 23, 18, 0.26); }
+}
+.tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.tag-row .badge { margin-top: 0; }
+.length {
+  font-family: var(--latin);
+  font-size: 1rem;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.tag-row + h3 { margin-top: 8px; }
+.ask { transition: color 0.25s, opacity 0.2s; }
+
+/* ---- ご依頼の流れ：番号を丸で囲み、縦線でつなぐ ---- */
+.flow ol { position: relative; }
+.flow ol::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 52px;
+  bottom: 52px;
+  width: 1px;
+  background: rgba(154, 122, 78, 0.4);
+}
+.flow li { border-bottom: 0; }
+.flow li .num {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  margin: 0;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 1.1rem;
+}
+
+/* ---- よくある質問 ---- */
+.faq summary { transition: color 0.25s; }
+@media (hover: hover) { .faq summary:hover { color: var(--gold); } }
+
+/* ---- ページの下 ---- */
+.to-top {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 18px;
+  border: 1px solid rgba(154, 122, 78, 0.45);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, transform 0.15s;
+}
+@media (hover: hover) { .to-top:hover { background: var(--ink); color: var(--cream); } }
+
+@media (max-width: 760px) {
+  .scroll-cue { bottom: 14px; }
+  .flow ol::before { left: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after { animation: none; }
+  .button, .submit, .tags a, .frame { transition: none; }
+}
